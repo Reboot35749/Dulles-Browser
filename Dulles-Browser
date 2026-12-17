@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dulles Browser</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ color:white;
+ background:#07111f;
+}
+.toolbar{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:12px;
+ background:#111c2b;
+}
+.controls{display:flex;gap:8px}
+button{
+ border:0;
+ border-radius:8px;
+ padding:10px 13px;
+ background:#26384e;
+ color:white;
+ cursor:pointer;
+ font-size:16px;
+}
+.address{
+ flex:1;
+ border:1px solid #40536a;
+ border-radius:25px;
+ padding:13px 18px;
+ background:#080f1b;
+ color:white;
+ font-size:15px;
+ outline:none;
+}
+main{
+ min-height:calc(100vh - 65px);
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:25px;
+ background:
+ linear-gradient(#02081755,#020817bb),
+ url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05");
+ background-size:cover;
+ background-position:center;
+}
+h1{
+ font-size:48px;
+ text-shadow:0 3px 12px black;
+}
+.search{
+ display:flex;
+ width:min(650px,95%);
+ gap:8px;
+}
+.search input{
+ flex:1;
+ min-width:0;
+ padding:17px;
+ border:0;
+ border-radius:25px;
+ font-size:16px;
+}
+.search button{background:#1764a5}
+.shortcuts{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:12px;
+ margin-top:30px;
+}
+.shortcuts a{
+ color:white;
+ text-decoration:none;
+ background:#10243bd9;
+ padding:15px 22px;
+ border-radius:12px;
+}
+iframe{
+ display:none;
+ width:100%;
+ height:calc(100vh - 65px);
+ border:0;
+ background:white;
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+ <div class="controls">
+  <button onclick="history.back()">←</button>
+  <button onclick="history.forward()">→</button>
+  <button onclick="location.reload()">↻</button>
+  <button onclick="home()">⌂</button>
+ </div>
+ <form style="flex:1;display:flex" onsubmit="go(event)">
+  <input class="address" id="address"
+   placeholder="Search or enter website address">
+ </form>
+</div>
+
+<main id="homepage">
+ <h1>✈ Dulles Browser</h1>
+ <p>Explore the world.</p>
+ <form class="search" onsubmit="go(event)">
+  <input id="search" placeholder="Search or enter a website...">
+  <button>Go</button>
+ </form>
+ <div class="shortcuts">
+  <a href="https://www.youtube.com">YouTube</a>
+  <a href="https://www.roblox.com">Roblox</a>
+  <a href="https://www.emirates.com">Emirates</a>
+  <a href="https://www.wikipedia.org">Wikipedia</a>
+ </div>
+</main>
+
+<iframe id="viewer"></iframe>
+
+<script>
+function home(){
+ document.getElementById("homepage").style.display="flex";
+ document.getElementById("viewer").style.display="none";
+ document.getElementById("address").value="";
+}
+function go(e){
+ e.preventDefault();
+ let value=e.target.querySelector("input").value.trim();
+ if(!value)return;
+ let url;
+ if(value.includes(" ") || !value.includes(".")){
+  url="https://www.google.com/search?q="+encodeURIComponent(value);
+ }else{
+  url=value.includes("://")?value:"https://"+value;
+ }
+ document.getElementById("address").value=url;
+ document.getElementById("homepage").style.display="none";
+ let viewer=document.getElementById("viewer");
+ viewer.src=url;
+ viewer.style.display="block";
+}
+</script>
+</body>
+</html>
