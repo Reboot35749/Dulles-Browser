@@ -3,183 +3,135 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dulles Browser</title>
-
 <style>
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
+  background: #f5f8fc;
+  color: #18283d;
   font-family: Arial, sans-serif;
-  background: #080e18;
-  color: white;
 }
 
-.toolbar {
+header {
+  padding: 18px 28px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px;
-  background: #171d27;
+  gap: 12px;
+  font-size: 21px;
+  font-weight: bold;
 }
 
-button {
-  border: 0;
-  border-radius: 8px;
-  padding: 11px 15px;
-  background: #303b4b;
-  color: white;
-  cursor: pointer;
-}
-
-.address {
-  flex: 1;
-  min-width: 0;
-  padding: 13px 20px;
-  border-radius: 25px;
-  border: 1px solid #48566a;
-  background: #0b111c;
-  color: white;
-  font-size: 15px;
-}
+.logo { font-size: 30px; }
 
 main {
-  min-height: calc(100vh - 65px);
+  min-height: 75vh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  text-align: center;
-  padding: 25px;
-  background:
-    linear-gradient(#02081766, #020817bb),
-    url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05");
-  background-size: cover;
-  background-position: center;
+  justify-content: center;
+  padding: 20px;
 }
+
+.plane { font-size: 85px; }
 
 h1 {
-  font-size: 48px;
-  text-shadow: 0 3px 12px black;
+  font-size: 38px;
+  margin: 10px 0;
 }
+
+p { color: #718096; }
 
 .search {
-  display: flex;
   width: min(650px, 95%);
-  gap: 8px;
+  display: flex;
+  background: white;
+  border: 1px solid #dce3ed;
+  border-radius: 16px;
+  padding: 7px;
+  box-shadow: 0 5px 25px #0000000c;
 }
 
-.search input {
+input {
   flex: 1;
   min-width: 0;
-  padding: 17px;
-  border: 0;
-  border-radius: 25px;
+  border: none;
+  outline: none;
+  padding: 14px;
   font-size: 16px;
 }
 
-.search button {
-  background: #1764a5;
-}
-
-.shortcuts {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 30px;
-}
-
-.shortcuts a {
+button {
+  border: none;
+  background: #1769db;
   color: white;
-  text-decoration: none;
-  background: #10243b;
-  padding: 15px 22px;
-  border-radius: 12px;
+  padding: 0 22px;
+  border-radius: 11px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+footer {
+  text-align: center;
+  color: #8a96a8;
+  padding: 25px;
+  font-size: 13px;
 }
 </style>
 </head>
-
 <body>
 
-<div class="toolbar">
-  <button onclick="history.back()">←</button>
-  <button onclick="history.forward()">→</button>
-  <button onclick="location.reload()">↻</button>
-  <button onclick="home()">⌂</button>
+<header>
+  <span class="logo">✈️</span>
+  Dulles Browser
+</header>
 
-  <input class="address" id="address"
-    placeholder="Search or enter website address"
-    onkeydown="if(event.key==='Enter') go(this.value)">
-</div>
+<main>
+  <div class="plane">✈️</div>
+  <h1>Dulles Browser</h1>
+  <p>Your journey across the web starts here.</p>
 
-<main id="homepage">
-  <h1>✈ Dulles Browser</h1>
-  <p>Explore the world.</p>
-
-  <div class="search">
-    <input id="search" placeholder="Search anything..."
-      onkeydown="if(event.key==='Enter') go(this.value)">
-    <button onclick="go(document.getElementById('search').value)">
-      Search
-    </button>
-  </div>
-
-  <div class="shortcuts">
-    <a href="https://www.youtube.com" target="_blank">YouTube</a>
-    <a href="https://www.roblox.com" target="_blank">Roblox</a>
-    <a href="https://www.emirates.com" target="_blank">Emirates</a>
-    <a href="https://www.wikipedia.org" target="_blank">Wikipedia</a>
-  </div>
+  <form class="search" id="searchForm">
+    <input id="searchInput"
+      placeholder="Search Google or enter a website..."
+      autocomplete="off">
+    <button type="submit">Search</button>
+  </form>
 </main>
 
-<script>
-function base64Url(text) {
-  return btoa(text)
-    .replace(/\+/g, "-")
-    .replace(/\//g, "_")
-    .replace(/=+$/, "");
-}
+<footer>
+  Dulles Browser · Your journey, your destination.
+</footer>
 
-function go(value) {
-  value = value.trim().replace(/\\/g, "");
+<script>
+const form = document.getElementById("searchForm");
+const input = document.getElementById("searchInput");
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const value = input.value.trim();
   if (!value) return;
 
-  let site = value.toLowerCase()
-    .replace(/^https?:\/\//, "")
-    .replace(/\/+$/, "");
+  let destination;
 
-  let target;
-
-  if (site === "youtube" || site === "www.youtube.com" || site === "youtube.com") {
-    target = "https://www.youtube.com";
-  } else if (site === "roblox" || site === "www.roblox.com" || site === "roblox.com") {
-    target = "https://www.roblox.com";
-  } else if (value.includes(" ") || !site.includes(".")) {
-    target = "https://duckduckgo.com/?q=" + encodeURIComponent(value);
+  if (/^https?:\/\//i.test(value)) {
+    destination = value;
+  } else if (/^[a-z0-9-]+\.[a-z]{2,}([/:?#].*)?$/i.test(value)) {
+    destination = "https://" + value;
   } else {
-    target = value.includes("://") ? value : "https://" + value;
+    destination = "https://www.google.com/search?q=" +
+      encodeURIComponent(value);
   }
 
-  if (target.includes("youtube.com") || target.includes("roblox.com")) {
-    const s = base64Url("DullesBrowser|" + target);
-    const r = encodeURIComponent(btoa(target));
+  const url = new URL(window.location.href);
+  url.searchParams.set("site", destination);
+  history.pushState({}, "", url);
 
-    document.getElementById("address").value =
-      "https://108.181.3.225/__cpi.php?s=" + s +
-      "&r=" + r + "&__cpo=1";
-  } else {
-    document.getElementById("address").value = target;
-  }
-
-  window.open(target, "_blank");
-}
-
-function home() {
-  document.getElementById("address").value = "";
-  document.getElementById("search").value = "";
-}
+  window.location.href = destination;
+});
 </script>
 
 </body>
