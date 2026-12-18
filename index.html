@@ -6,274 +6,182 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Night Dulles</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dulles Browser</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  min-height: 100vh;
   font-family: Arial, sans-serif;
+  background: #080e18;
   color: white;
-  background:
-    linear-gradient(rgba(0,0,0,.48), rgba(0,0,0,.75)),
-    url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=2000")
-    center/cover fixed;
 }
 
-header {
-  padding: 24px 35px;
-  font-size: 24px;
-  font-weight: bold;
-  letter-spacing: 3px;
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: #171d27;
 }
 
-main {
-  max-width: 900px;
-  margin: 65px auto;
-  padding: 25px;
-  text-align: center;
-}
-
-h1 {
-  font-size: 50px;
-  margin-bottom: 8px;
-  text-shadow: 0 3px 12px black;
-}
-
-.subtitle {
-  color: #ddd;
-  margin-bottom: 30px;
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 15px;
+  background: #303b4b;
+  color: white;
+  cursor: pointer;
 }
 
 .address {
-  max-width: 750px;
-  margin: 20px auto;
-  padding: 17px;
-  text-align: left;
-  background: rgba(0,0,0,.78);
-  border: 1px solid rgba(255,255,255,.3);
-  border-radius: 12px;
-  overflow-wrap: anywhere;
+  flex: 1;
+  min-width: 0;
+  padding: 13px 20px;
+  border-radius: 25px;
+  border: 1px solid #48566a;
+  background: #0b111c;
+  color: white;
+  font-size: 15px;
 }
 
-.address small {
-  display: block;
-  color: #aaa;
-  margin-bottom: 9px;
-  letter-spacing: 1px;
+main {
+  min-height: calc(100vh - 65px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  background:
+    linear-gradient(#02081766, #020817bb),
+    url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05");
+  background-size: cover;
+  background-position: center;
 }
 
-.address div {
-  color: #9bd2ff;
-  font-size: 14px;
-  line-height: 1.7;
+h1 {
+  font-size: 48px;
+  text-shadow: 0 3px 12px black;
 }
 
 .search {
-  width: 90%;
-  max-width: 650px;
-  padding: 18px 23px;
-  border: 1px solid #aaa;
-  border-radius: 35px;
-  font-size: 17px;
-  outline: none;
-  background: rgba(255,255,255,.96);
-  color: #111;
-  margin: 20px 0;
-}
-
-.search:focus {
-  box-shadow: 0 0 15px #8dcaff;
-}
-
-.tiles {
   display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 20px;
-  margin-top: 35px;
+  width: min(650px, 95%);
+  gap: 8px;
 }
 
-.tile {
-  width: 130px;
-  min-height: 120px;
-  padding: 20px 10px;
-  color: white;
-  background: rgba(0,0,0,.72);
-  border: 1px solid rgba(255,255,255,.35);
-  border-radius: 15px;
-  cursor: pointer;
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 17px;
+  border: 0;
+  border-radius: 25px;
   font-size: 16px;
-  transition: .2s;
 }
 
-.tile:hover {
-  transform: translateY(-5px);
-  background: rgba(35,75,110,.9);
+.search button {
+  background: #1764a5;
 }
 
-.tile img {
-  width: 45px;
-  height: 45px;
-  object-fit: contain;
-  display: block;
-  margin: 0 auto 12px;
+.shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
 }
 
-#loading {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  background:
-    linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.85)),
-    url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=2000")
-    center/cover;
-  text-align: center;
-  padding: 20vh 20px;
-}
-
-#loading h2 {
-  font-size: 38px;
-  letter-spacing: 3px;
-}
-
-#loading p {
-  color: #ddd;
-  font-size: 17px;
-}
-
-.plane {
-  font-size: 55px;
-  margin: 25px;
-}
-
-footer {
-  text-align: center;
-  color: #ccc;
-  padding: 25px;
-  font-size: 12px;
+.shortcuts a {
+  color: white;
+  text-decoration: none;
+  background: #10243b;
+  padding: 15px 22px;
+  border-radius: 12px;
 }
 </style>
 </head>
 
 <body>
 
-<header>✈ NIGHT DULLES</header>
+<div class="toolbar">
+  <button onclick="history.back()">←</button>
+  <button onclick="history.forward()">→</button>
+  <button onclick="location.reload()">↻</button>
+  <button onclick="home()">⌂</button>
 
-<main>
-  <h1>Night Dulles</h1>
-  <p class="subtitle">Your destination starts here.</p>
+  <input class="address" id="address"
+    placeholder="Search or enter website address"
+    onkeydown="if(event.key==='Enter') go(this.value)">
+</div>
 
-  <div class="address">
-    <small>ADDRESS DISPLAY</small>
-    <div id="address1">https://night-dulles.github.io/</div>
-    <div id="address2">Ready for navigation</div>
+<main id="homepage">
+  <h1>✈ Dulles Browser</h1>
+  <p>Explore the world.</p>
+
+  <div class="search">
+    <input id="search" placeholder="Search anything..."
+      onkeydown="if(event.key==='Enter') go(this.value)">
+    <button onclick="go(document.getElementById('search').value)">
+      Search
+    </button>
   </div>
 
-  <input
-    class="search"
-    id="search"
-    type="text"
-    placeholder="Search or enter a website..."
-    autocomplete="off"
-  >
-
-  <div class="tiles">
-
-    <button class="tile" onclick="goTo('https://www.youtube.com')">
-      <img src="https://www.youtube.com/s/desktop/12a3a7c4/img/favicon_144x144.png" alt="">
-      YouTube
-    </button>
-
-    <button class="tile" onclick="goTo('https://www.roblox.com')">
-      <img src="https://www.roblox.com/favicon.ico" alt="">
-      Roblox
-    </button>
-
-    <button class="tile" onclick="goTo('https://www.crazygames.com')">
-      <img src="https://www.crazygames.com/favicon.ico" alt="">
-      Games
-    </button>
-
-    <button class="tile" onclick="goTo('https://www.google.com')">
-      <img src="https://www.google.com/favicon.ico" alt="">
-      Google
-    </button>
-
+  <div class="shortcuts">
+    <a href="https://www.youtube.com" target="_blank">YouTube</a>
+    <a href="https://www.roblox.com" target="_blank">Roblox</a>
+    <a href="https://www.emirates.com" target="_blank">Emirates</a>
+    <a href="https://www.wikipedia.org" target="_blank">Wikipedia</a>
   </div>
 </main>
 
-<footer>
-  NIGHT DULLES
-</footer>
-
-<div id="loading">
-  <h2>✈ NIGHT DULLES</h2>
-  <div class="plane">✈</div>
-  <p id="loadingText">Preparing destination...</p>
-  <p>Opening website...</p>
-</div>
-
 <script>
-const search = document.getElementById("search");
-
-search.addEventListener("keydown", function(event) {
-  if (event.key === "Enter") {
-    goTo(search.value);
-  }
-});
-
-function goTo(value) {
-  let url = value.trim();
-
-  if (!url) return;
-
-  if (!/^https?:\/\//i.test(url)) {
-    if (url.includes(".") && !url.includes(" ")) {
-      url = "https://" + url;
-    } else {
-      url = "https://www.google.com/search?q=" +
-        encodeURIComponent(url);
-    }
-  }
-
-  let destination;
-
-  try {
-    destination = new URL(url);
-  } catch {
-    return;
-  }
-
-  if (!["http:", "https:"].includes(destination.protocol)) {
-    return;
-  }
-
-  const encoded = btoa(url)
+function base64Url(text) {
+  return btoa(text)
     .replace(/\+/g, "-")
     .replace(/\//g, "_")
-    .replace(/=+$/g, "");
+    .replace(/=+$/, "");
+}
 
-  document.getElementById("address1").textContent =
-    "https://reboot35749.github.io/Dulles-Browser/";
+function go(value) {
+  value = value.trim().replace(/\\/g, "");
+  if (!value) return;
 
-  document.getElementById("address2").textContent =
-    "?destination=" + encoded;
+  let site = value.toLowerCase()
+    .replace(/^https?:\/\//, "")
+    .replace(/\/+$/, "");
 
-  document.getElementById("loadingText").textContent =
-    "Preparing " + destination.hostname + "...";
+  let target;
 
-  document.getElementById("loading").style.display = "block";
+  if (site === "youtube" || site === "www.youtube.com" || site === "youtube.com") {
+    target = "https://www.youtube.com";
+  } else if (site === "roblox" || site === "www.roblox.com" || site === "roblox.com") {
+    target = "https://www.roblox.com";
+  } else if (value.includes(" ") || !site.includes(".")) {
+    target = "https://duckduckgo.com/?q=" + encodeURIComponent(value);
+  } else {
+    target = value.includes("://") ? value : "https://" + value;
+  }
 
-  setTimeout(function() {
-    window.location.href = url;
-  }, 1800);
+  if (target.includes("youtube.com") || target.includes("roblox.com")) {
+    const s = base64Url("DullesBrowser|" + target);
+    const r = encodeURIComponent(btoa(target));
+
+    document.getElementById("address").value =
+      "https://108.181.3.225/__cpi.php?s=" + s +
+      "&r=" + r + "&__cpo=1";
+  } else {
+    document.getElementById("address").value = target;
+  }
+
+  window.open(target, "_blank");
+}
+
+function home() {
+  document.getElementById("address").value = "";
+  document.getElementById("search").value = "";
 }
 </script>
 
