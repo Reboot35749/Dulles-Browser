@@ -1,220 +1,125 @@
-
-
-
-
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dulles Browser</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreativeProjectsForFun</title>
 <style>
 * { box-sizing: border-box; }
-
 body {
   margin: 0;
+  min-height: 100vh;
   font-family: Arial, sans-serif;
-  background: #080e18;
   color: white;
+  background:
+    linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.55)),
+    url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05")
+    center/cover fixed;
 }
-
-.toolbar {
+header {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px;
-  background: #171d27;
+  padding: 13px;
+  background: #101820;
+  flex-wrap: wrap;
 }
-
+.brand { font-size: 19px; font-weight: bold; }
+.toolbar { display: flex; gap: 7px; flex: 1; }
 button {
+  padding: 10px 14px;
   border: 0;
-  border-radius: 8px;
-  padding: 11px 15px;
-  background: #303b4b;
-  color: white;
+  border-radius: 7px;
   cursor: pointer;
 }
-
-.address {
+input {
   flex: 1;
-  min-width: 0;
-  padding: 13px 20px;
-  border-radius: 25px;
-  border: 1px solid #48566a;
-  background: #0b111c;
-  color: white;
-  font-size: 15px;
+  min-width: 150px;
+  padding: 11px;
+  border: 0;
+  border-radius: 7px;
 }
-
 main {
-  min-height: calc(100vh - 65px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
   text-align: center;
-  padding: 25px;
-  background:
-    linear-gradient(#02081766, #020817bb),
-    url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05");
-  background-size: cover;
-  background-position: center;
+  padding: 100px 18px 30px;
 }
-
-h1 {
-  font-size: 48px;
-  text-shadow: 0 3px 12px black;
-}
-
+h1 { font-size: 42px; }
 .search {
   display: flex;
-  width: min(650px, 95%);
+  max-width: 600px;
+  margin: 25px auto;
   gap: 8px;
 }
-
-.search input {
-  flex: 1;
-  min-width: 0;
-  padding: 17px;
-  border: 0;
-  border-radius: 25px;
-  font-size: 16px;
-}
-
-.search button {
-  background: #1764a5;
-}
-
 .shortcuts {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  margin-top: 30px;
+  flex-wrap: wrap;
 }
-
-.shortcuts a {
-  color: white;
-  text-decoration: none;
-  background: #10243b;
-  padding: 15px 22px;
-  border-radius: 12px;
-}
-
-#loading {
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 70vh;
-}
-
-.spinner {
-  width: 55px;
-  height: 55px;
-  border: 5px solid #ffffff55;
-  border-top: 5px solid white;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  margin-bottom: 22px;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
+.shortcuts button { background: white; color: #17212b; }
+#status { margin-top: 25px; font-size: 17px; }
 </style>
 </head>
-
 <body>
+<header>
+  <div class="brand">✈ CreativeProjectsForFun</div>
+  <div class="toolbar">
+    <button onclick="history.back()">←</button>
+    <button onclick="history.forward()">→</button>
+    <button onclick="location.reload()">↻</button>
+    <button onclick="home()">⌂</button>
+    <input id="address" placeholder="Enter a website address">
+    <button onclick="go()">Go</button>
+  </div>
+</header>
 
-<div class="toolbar">
-  <button onclick="history.back()">←</button>
-  <button onclick="history.forward()">→</button>
-  <button onclick="location.reload()">↻</button>
-  <button onclick="home()">⌂</button>
-
-  <input class="address" id="address"
-    placeholder="Search or enter website address"
-    onkeydown="if(event.key==='Enter') go(this.value)">
-</div>
-
-<main id="homepage">
-  <h1>✈ Dulles Browser</h1>
+<main id="home">
+  <h1>CreativeProjectsForFun</h1>
   <p>Explore the world.</p>
 
   <div class="search">
-    <input id="search" placeholder="Search anything..."
-      onkeydown="if(event.key==='Enter') go(this.value)">
-    <button onclick="go(document.getElementById('search').value)">
-      Search
-    </button>
+    <input id="search" placeholder="Search or enter a website">
+    <button onclick="searchSite()">Search</button>
   </div>
 
   <div class="shortcuts">
-    <a href="https://www.youtube.com" target="_blank">YouTube</a>
-    <a href="https://www.roblox.com" target="_blank">Roblox</a>
-    <a href="https://www.emirates.com" target="_blank">Emirates</a>
-    <a href="https://www.wikipedia.org" target="_blank">Wikipedia</a>
+    <button onclick="openSite('https://www.youtube.com')">YouTube</button>
+    <button onclick="openSite('https://www.roblox.com')">Roblox</button>
+    <button onclick="openSite('https://www.emirates.com')">Emirates</button>
+    <button onclick="openSite('https://www.wikipedia.org')">Wikipedia</button>
   </div>
+  <p id="status">Ready to explore.</p>
 </main>
 
-<div id="loading">
-  <div class="spinner"></div>
-  <h2>Starting Proxy...</h2>
-  <p id="loadingText">Connecting...</p>
-  <p>This is a visual loading simulation.</p>
-</div>
-
 <script>
-function go(value) {
-  value = value.trim();
+function openSite(url) {
+  document.getElementById("address").value = url;
+  document.getElementById("status").textContent = "Opening website...";
+  window.location.href = url;
+}
+
+function go() {
+  let value = document.getElementById("address").value.trim();
   if (!value) return;
-
-  const clean = value.toLowerCase()
-    .replace(/^https?:\/\//, "")
-    .replace(/\/+$/, "");
-
-  const isYouTube =
-    clean === "youtube" || clean === "youtube.com" ||
-    clean.startsWith("www.youtube.com");
-
-  const isRoblox =
-    clean === "roblox" || clean === "roblox.com" ||
-    clean.startsWith("www.roblox.com");
-
-  const isIP = /^\d{1,3}(\.\d{1,3}){1,3}$/.test(clean);
-
-  if (isYouTube || isRoblox || isIP) {
-    document.getElementById("homepage").style.display = "none";
-    document.getElementById("loading").style.display = "flex";
-    document.getElementById("loadingText").textContent =
-      "Preparing " + (isYouTube ? "YouTube" : isRoblox ? "Roblox" : "connection") + "...";
-
-    document.getElementById("address").value =
-      "Starting Proxy...";
-
-    return;
+  if (!/^https?:\/\//i.test(value)) {
+    value = "https://" + value;
   }
+  openSite(value);
+}
 
-  if (value.includes(" ") || !clean.includes(".")) {
-    window.open(
-      "https://duckduckgo.com/?q=" + encodeURIComponent(value),
-      "_blank"
-    );
+function searchSite() {
+  const value = document.getElementById("search").value.trim();
+  if (!value) return;
+  if (value.includes(".") && !value.includes(" ")) {
+    openSite("https://" + value);
   } else {
-    window.open(
-      value.includes("://") ? value : "https://" + value,
-      "_blank"
-    );
+    openSite("https://www.google.com/search?q=" + encodeURIComponent(value));
   }
 }
 
 function home() {
-  document.getElementById("homepage").style.display = "flex";
-  document.getElementById("loading").style.display = "none";
-  document.getElementById("address").value = "";
-  document.getElementById("search").value = "";
+  location.href = location.pathname;
 }
 </script>
 
