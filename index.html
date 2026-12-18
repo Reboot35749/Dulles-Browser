@@ -35,6 +35,7 @@ button {
 
 .address {
   flex: 1;
+  min-width: 0;
   padding: 13px 20px;
   border-radius: 25px;
   border: 1px solid #48566a;
@@ -118,7 +119,8 @@ h1 {
   <p>Explore the world.</p>
 
   <div class="search">
-    <input id="search" placeholder="Search anything...">
+    <input id="search" placeholder="Search anything..."
+      onkeydown="if(event.key==='Enter') go(this.value)">
     <button onclick="go(document.getElementById('search').value)">
       Search
     </button>
@@ -141,29 +143,35 @@ function base64Url(text) {
 }
 
 function go(value) {
-  value = value.trim();
+  value = value.trim().replace(/\\/g, "");
   if (!value) return;
 
-  let target;
-  let fake = false;
   let site = value.toLowerCase()
     .replace(/^https?:\/\//, "")
     .replace(/\/+$/, "");
 
+  let target;
+
   if (site === "youtube" || site === "www.youtube.com" || site === "youtube.com") {
     target = "https://www.youtube.com";
-    fake = true;
   } else if (site === "roblox" || site === "www.roblox.com" || site === "roblox.com") {
     target = "https://www.roblox.com";
-    fake = true;
-  } else if (value.includes(" ") || !value.includes(".")) {
+  } else if (value.includes(" ") || !site.includes(".")) {
     target = "https://duckduckgo.com/?q=" + encodeURIComponent(value);
   } else {
     target = value.includes("://") ? value : "https://" + value;
   }
 
-  document.getElementById("address").value =
-    fake ? "https://108.181.32.49/?__cpo=" + base64Url(target) : target;
+  if (target.includes("youtube.com") || target.includes("roblox.com")) {
+    const s = base64Url("DullesBrowser|" + target);
+    const r = encodeURIComponent(btoa(target));
+
+    document.getElementById("address").value =
+      "https://108.181.3.225/__cpi.php?s=" + s +
+      "&r=" + r + "&__cpo=1";
+  } else {
+    document.getElementById("address").value = target;
+  }
 
   window.open(target, "_blank");
 }
