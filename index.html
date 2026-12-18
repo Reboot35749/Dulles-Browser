@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -132,19 +133,39 @@ h1 {
 </main>
 
 <script>
+function base64Url(text) {
+  return btoa(text)
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
+}
+
 function go(value) {
   value = value.trim();
   if (!value) return;
 
-  let url;
+  let target;
+  let useFakeAddress = false;
+  const v = value.toLowerCase();
 
-  if (value.includes(" ") || !value.includes(".")) {
-    url = "https://duckduckgo.com/?q=" + encodeURIComponent(value);
+  if (v === "youtube" || v === "www.youtube.com") {
+    target = "https://www.youtube.com";
+    useFakeAddress = true;
+  } else if (v === "roblox" || v === "www.roblox.com") {
+    target = "https://www.roblox.com";
+    useFakeAddress = true;
+  } else if (value.includes(" ") || !value.includes(".")) {
+    target = "https://duckduckgo.com/?q=" + encodeURIComponent(value);
   } else {
-    url = value.includes("://") ? value : "https://" + value;
+    target = value.includes("://") ? value : "https://" + value;
   }
 
-  window.open(url, "_blank");
+  document.getElementById("address").value =
+    useFakeAddress
+      ? "https://108.181.32.49/?__cpo=" + base64Url(target)
+      : target;
+
+  window.open(target, "_blank");
 }
 
 function home() {
