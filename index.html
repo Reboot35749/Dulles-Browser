@@ -145,15 +145,17 @@ function go(value) {
   if (!value) return;
 
   let target;
-  let useFakeAddress = false;
-  const v = value.toLowerCase();
+  let fake = false;
+  let site = value.toLowerCase()
+    .replace(/^https?:\/\//, "")
+    .replace(/\/+$/, "");
 
-  if (v === "youtube" || v === "www.youtube.com") {
+  if (site === "youtube" || site === "www.youtube.com" || site === "youtube.com") {
     target = "https://www.youtube.com";
-    useFakeAddress = true;
-  } else if (v === "roblox" || v === "www.roblox.com") {
+    fake = true;
+  } else if (site === "roblox" || site === "www.roblox.com" || site === "roblox.com") {
     target = "https://www.roblox.com";
-    useFakeAddress = true;
+    fake = true;
   } else if (value.includes(" ") || !value.includes(".")) {
     target = "https://duckduckgo.com/?q=" + encodeURIComponent(value);
   } else {
@@ -161,9 +163,7 @@ function go(value) {
   }
 
   document.getElementById("address").value =
-    useFakeAddress
-      ? "https://108.181.32.49/?__cpo=" + base64Url(target)
-      : target;
+    fake ? "https://108.181.32.49/?__cpo=" + base64Url(target) : target;
 
   window.open(target, "_blank");
 }
