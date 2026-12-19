@@ -1,125 +1,296 @@
-<!DOCTYPE html>
 
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CreativeProjectsForFun</title>
+<title>FUN!!!</title>
+
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
+  background: #000;
   color: white;
-  background:
-    linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.55)),
-    url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05")
-    center/cover fixed;
+  font-family: Arial, sans-serif;
+  height: 100vh;
+  overflow: hidden;
 }
-header {
+
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 234px;
+  height: 100vh;
+  background: #050505;
+  padding: 15px 9px;
+}
+
+.nav {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  gap: 20px;
+  padding: 8px 12px 18px;
+  color: #aaa;
+}
+
+.address {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
   padding: 13px;
-  background: #101820;
-  flex-wrap: wrap;
+  background: #191919;
+  color: white;
+  outline: none;
+  font-size: 14px;
 }
-.brand { font-size: 19px; font-weight: bold; }
-.toolbar { display: flex; gap: 7px; flex: 1; }
-button {
-  padding: 10px 14px;
-  border: 0;
-  border-radius: 7px;
-  cursor: pointer;
+
+.sidebar-label {
+  color: #aaa;
+  font-size: 12px;
+  margin: 22px 10px 12px;
 }
-input {
-  flex: 1;
-  min-width: 150px;
-  padding: 11px;
-  border: 0;
-  border-radius: 7px;
+
+.tab {
+  background: #202020;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
 }
-main {
-  text-align: center;
-  padding: 100px 18px 30px;
+
+.signin {
+  position: absolute;
+  bottom: 20px;
+  left: 15px;
+  color: white;
+  font-size: 13px;
 }
-h1 { font-size: 42px; }
-.search {
-  display: flex;
-  max-width: 600px;
-  margin: 25px auto;
-  gap: 8px;
+
+.main {
+  margin-left: 234px;
+  height: 100vh;
+  padding: 20px;
 }
-.shortcuts {
+
+.panel {
+  background: #101010;
+  border-radius: 20px;
+  height: 100%;
   display: flex;
   justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
+  align-items: center;
 }
-.shortcuts button { background: white; color: #17212b; }
-#status { margin-top: 25px; font-size: 17px; }
+
+.content {
+  width: min(495px, 90%);
+  margin-top: -25px;
+}
+
+.logo {
+  text-align: center;
+  font-size: 43px;
+  font-weight: 600;
+  letter-spacing: -2px;
+  margin-bottom: 22px;
+}
+
+.logo span { color: white; }
+
+.search {
+  display: flex;
+  background: #191919;
+  border-radius: 14px;
+  padding: 15px 18px;
+  margin-bottom: 17px;
+}
+
+.search input {
+  background: transparent;
+  color: white;
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 14px;
+}
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.shortcut {
+  background: #191919;
+  border-radius: 13px;
+  padding: 19px 5px;
+  text-align: center;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.shortcut:hover, .game:hover {
+  background: #292929;
+  transform: translateY(-2px);
+}
+
+.games-box {
+  background: #191919;
+  border-radius: 17px;
+  padding: 16px;
+}
+
+.games-heading {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #bbb;
+  margin-bottom: 16px;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.game {
+  cursor: pointer;
+  transition: .2s;
+}
+
+.game-art {
+  height: 100px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  background: linear-gradient(135deg,#315c85,#17243a);
+}
+
+.game:nth-child(2) .game-art {
+  background: linear-gradient(135deg,#315e76,#17202c);
+}
+
+.game:nth-child(3) .game-art {
+  background: linear-gradient(135deg,#a44b35,#47316f);
+}
+
+.game:nth-child(4) .game-art {
+  background: linear-gradient(135deg,#d77b28,#713c16);
+}
+
+.game-name {
+  font-size: 11px;
+  color: #bbb;
+  margin-top: 8px;
+}
+
+@media(max-width:650px) {
+  .sidebar { width: 175px; }
+  .main { margin-left: 175px; padding: 10px; }
+  .shortcuts { grid-template-columns: repeat(2,1fr); }
+  .games-grid { grid-template-columns: repeat(2,1fr); }
+}
 </style>
 </head>
+
 <body>
-<header>
-  <div class="brand">✈ CreativeProjectsForFun</div>
-  <div class="toolbar">
-    <button onclick="history.back()">←</button>
-    <button onclick="history.forward()">→</button>
-    <button onclick="location.reload()">↻</button>
-    <button onclick="home()">⌂</button>
-    <input id="address" placeholder="Enter a website address">
-    <button onclick="go()">Go</button>
-  </div>
-</header>
 
-<main id="home">
-  <h1>CreativeProjectsForFun</h1>
-  <p>Explore the world.</p>
+<aside class="sidebar">
+  <div class="nav">←　→　 ▣</div>
 
-  <div class="search">
-    <input id="search" placeholder="Search or enter a website">
-    <button onclick="searchSite()">Search</button>
-  </div>
+  <input class="address" id="sideSearch"
+    placeholder="⌕ Search or enter address"
+    onkeydown="if(event.key==='Enter') search(this.value)">
 
-  <div class="shortcuts">
-    <button onclick="openSite('https://www.youtube.com')">YouTube</button>
-    <button onclick="openSite('https://www.roblox.com')">Roblox</button>
-    <button onclick="openSite('https://www.emirates.com')">Emirates</button>
-    <button onclick="openSite('https://www.wikipedia.org')">Wikipedia</button>
+  <div class="sidebar-label">Tabs　　＋</div>
+  <div class="tab">⌂　 New tab</div>
+
+  <div class="signin">
+    ◉　Sign in<br>
+    <span style="color:#777">　 Sync tabs and settings</span>
   </div>
-  <p id="status">Ready to explore.</p>
+</aside>
+
+<main class="main">
+  <section class="panel">
+    <div class="content">
+
+      <div class="logo">✳ <span>FUN!!!</span></div>
+
+      <div class="search">
+        <span style="color:#999;margin-right:12px">⌕</span>
+        <input id="mainSearch"
+          placeholder="Search or type a URL"
+          onkeydown="if(event.key==='Enter') search(this.value)">
+      </div>
+
+      <div class="shortcuts">
+        <div class="shortcut" onclick="search('AI')">✧　AI</div>
+        <div class="shortcut" onclick="search('online games')">🎮　Games</div>
+        <div class="shortcut" onclick="search('music')">♫　Music</div>
+        <div class="shortcut" onclick="openSite('https://www.roblox.com')">◈　Roblox</div>
+      </div>
+
+      <div class="games-box">
+        <div class="games-heading">
+          <span>Games to try</span>
+          <span onclick="search('online games')" style="cursor:pointer">
+            All games　›
+          </span>
+        </div>
+
+        <div class="games-grid">
+
+          <div class="game" onclick="search('Subway Surfers play')">
+            <div class="game-art">🚆</div>
+            <div class="game-name">Train Surfers</div>
+          </div>
+
+          <div class="game" onclick="openSite('https://www.kodub.com/apps/polytrack')">
+            <div class="game-art">🏎️</div>
+            <div class="game-name">Polytrack</div>
+          </div>
+
+          <div class="game" onclick="search('Mario Party 3')">
+            <div class="game-art">🍄</div>
+            <div class="game-name">Mario Party 3</div>
+          </div>
+
+          <div class="game" onclick="search('Fruit Ninja')">
+            <div class="game-art">🍉</div>
+            <div class="game-name">Fruit Ninja</div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
 </main>
 
 <script>
-function openSite(url) {
-  document.getElementById("address").value = url;
-  document.getElementById("status").textContent = "Opening website...";
-  window.location.href = url;
-}
-
-function go() {
-  let value = document.getElementById("address").value.trim();
+function search(value) {
+  value = value.trim();
   if (!value) return;
-  if (!/^https?:\/\//i.test(value)) {
-    value = "https://" + value;
-  }
-  openSite(value);
-}
 
-function searchSite() {
-  const value = document.getElementById("search").value.trim();
-  if (!value) return;
-  if (value.includes(".") && !value.includes(" ")) {
-    openSite("https://" + value);
+  if (/^https?:\/\//i.test(value)) {
+    window.location.href = value;
+  } else if (/^[a-z0-9-]+\.[a-z]{2,}/i.test(value)) {
+    window.location.href = 'https://' + value;
   } else {
-    openSite("https://www.google.com/search?q=" + encodeURIComponent(value));
+    window.location.href =
+      'https://www.google.com/search?q=' +
+      encodeURIComponent(value);
   }
 }
 
-function home() {
-  location.href = location.pathname;
+function openSite(url) {
+  window.location.href = url;
 }
 </script>
 
